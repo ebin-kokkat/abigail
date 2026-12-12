@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1f1a" />
+  <title>Abigail's Enchanted 7th Birthday ✨</title>
+  <meta name="claude:search" content="A mobile digital birthday invitation with an enchanted forest fairy theme. Guests tap a glowing fairy door to open it, then the page auto-scrolls through a countdown, photo polaroids, party details, a map and RSVP buttons, with music-box music and floating fireflies." />
+  <meta name="description" content="You're invited to Abigail's magical fairy birthday in the enchanted forest!" />
+  <meta property="og:title" content="Abigail's Enchanted 7th Birthday ✨" />
+  <meta property="og:description" content="A magical fairy party in the enchanted forest. Tap to open your invitation!" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧚</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="config.js"></script>
+</head>
+<body class="locked">
+  <canvas id="fireflies" aria-hidden="true"></canvas>
+
+  <!-- Opening fairy door (also unlocks audio on phones) -->
+  <div id="gate" role="dialog" aria-label="Open invitation">
+    <div class="gate-inner">
+      <p class="gate-small">A magical message for you</p>
+      <button id="openBtn" class="door" aria-label="Tap to open the invitation">
+        <svg viewBox="0 0 200 260" class="door-svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="wood" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#7a4a2a"/><stop offset="1" stop-color="#4a2a16"/>
+            </linearGradient>
+            <radialGradient id="glow" cx="50%" cy="60%" r="60%">
+              <stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="100" cy="150" rx="100" ry="110" fill="url(#glow)"/>
+          <path d="M30 250 V110 a70 70 0 0 1 140 0 V250 Z" fill="#2c5a3c" stroke="#9fd8a8" stroke-width="4"/>
+          <path d="M45 250 V115 a55 55 0 0 1 110 0 V250 Z" fill="url(#wood)"/>
+          <g stroke="#3a2210" stroke-width="3" opacity=".6"><line x1="82" y1="70" x2="82" y2="250"/><line x1="118" y1="70" x2="118" y2="250"/></g>
+          <circle cx="138" cy="170" r="7" fill="#f6d36b"/>
+          <circle cx="100" cy="110" r="14" fill="#ffe9a8" stroke="#3a2210" stroke-width="3"/>
+          <g fill="#e889c8"><circle cx="30" cy="110" r="8"/><circle cx="170" cy="110" r="8"/><circle cx="60" cy="52" r="7"/><circle cx="140" cy="52" r="7"/><circle cx="100" cy="38" r="8"/></g>
+          <g fill="#7fd18b"><ellipse cx="45" cy="80" rx="10" ry="5" transform="rotate(-40 45 80)"/><ellipse cx="155" cy="80" rx="10" ry="5" transform="rotate(40 155 80)"/></g>
+        </svg>
+      </button>
+      <p class="gate-tap">Tap the fairy door ✨</p>
+      <p class="gate-hint">🔊 Turn your sound on</p>
+    </div>
+  </div>
+
+  <!-- Floating controls -->
+  <div id="controls" aria-label="Controls">
+    <button id="soundBtn" class="ctrl" aria-label="Mute or unmute">🔊</button>
+    <button id="scrollBtn" class="ctrl" aria-label="Pause or resume auto-scroll">⏸</button>
+  </div>
+
+  <main id="invite">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="moon" aria-hidden="true"></div>
+      <p class="kicker reveal">You're invited to</p>
+      <h1 class="name reveal"><span data-cfg="childName">Abigail</span>'s</h1>
+      <div class="age reveal" aria-label="7th">
+        <span class="age-num" data-cfg="age">7</span><span class="age-th">th</span>
+      </div>
+      <p class="title reveal">Enchanted Fairy Birthday</p>
+
+      <svg class="fairy reveal" viewBox="0 0 220 220" aria-hidden="true">
+        <defs>
+          <radialGradient id="wing" cx="30%" cy="30%" r="80%">
+            <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+            <stop offset=".5" stop-color="#c9f0ff" stop-opacity=".6"/>
+            <stop offset="1" stop-color="#e7a8ff" stop-opacity=".35"/>
+          </radialGradient>
+          <radialGradient id="aura" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#fff6c2" stop-opacity=".8"/><stop offset="1" stop-color="#fff6c2" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="110" cy="110" r="100" fill="url(#aura)"/>
+        <g class="wings">
+          <path d="M108 100 C60 30 10 60 40 110 C55 135 90 120 108 108Z" fill="url(#wing)" stroke="#fff" stroke-width="1.5"/>
+          <path d="M112 100 C160 30 210 60 180 110 C165 135 130 120 112 108Z" fill="url(#wing)" stroke="#fff" stroke-width="1.5"/>
+          <path d="M106 112 C70 130 55 175 85 170 C100 166 106 140 108 118Z" fill="url(#wing)" stroke="#fff" stroke-width="1.2"/>
+          <path d="M114 112 C150 130 165 175 135 170 C120 166 114 140 112 118Z" fill="url(#wing)" stroke="#fff" stroke-width="1.2"/>
+        </g>
+        <path d="M110 92 L92 165 Q110 172 128 165 Z" fill="#e889c8"/>
+        <path d="M92 165 Q110 180 128 165 L134 172 Q110 186 86 172Z" fill="#c45fa8"/>
+        <circle cx="110" cy="78" r="15" fill="#f6d1b5"/>
+        <path d="M95 78 Q96 58 110 60 Q125 58 126 78 Q128 92 122 98 Q124 82 118 72 Q110 80 100 72 Q95 84 98 98 Q92 90 95 78Z" fill="#8a5a2b"/>
+        <g fill="#f6d36b"><circle cx="100" cy="62" r="3"/><circle cx="110" cy="58" r="3.5"/><circle cx="120" cy="62" r="3"/></g>
+        <line x1="128" y1="110" x2="160" y2="80" stroke="#f6d36b" stroke-width="3" stroke-linecap="round"/>
+        <path class="star" d="M160 66 l4 10 11 1 -8 7 3 11 -10 -6 -10 6 3 -11 -8 -7 11 -1z" fill="#fff6a8"/>
+      </svg>
+
+      <div class="forest-floor" aria-hidden="true">
+        <svg viewBox="0 0 400 120" preserveAspectRatio="none">
+          <path d="M0 120 V70 Q30 20 60 70 Q80 30 110 75 Q140 10 170 70 Q200 40 230 72 Q260 15 290 70 Q320 35 350 72 Q380 25 400 65 V120Z" fill="#0b1a14"/>
+        </svg>
+        <div class="mushroom m1"></div><div class="mushroom m2"></div><div class="mushroom m3"></div>
+      </div>
+      <p class="scroll-hint">✨ the magic is below ✨</p>
+    </section>
+
+    <!-- STORY -->
+    <section class="card story reveal">
+      <p class="script">Once upon a time…</p>
+      <p>Deep in the heart of the enchanted forest, where fireflies dance and flowers whisper secrets,
+         a little fairy named <strong data-cfg="childName">Abigail</strong> is turning
+         <strong><span data-cfg="age">7</span></strong>!</p>
+      <p>The forest fairies have sent you this invitation to join the celebration. Bring your sparkle, your wings, and your biggest smile.</p>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section class="card countdown reveal">
+      <h2>The magic begins in</h2>
+      <div class="timer" id="timer">
+        <div class="unit"><span id="cd-days">00</span><small>Days</small></div>
+        <div class="unit"><span id="cd-hours">00</span><small>Hours</small></div>
+        <div class="unit"><span id="cd-mins">00</span><small>Minutes</small></div>
+        <div class="unit"><span id="cd-secs">00</span><small>Seconds</small></div>
+      </div>
+      <p class="cd-done" id="cdDone" hidden>🎉 The party is happening now! 🎉</p>
+    </section>
+
+    <!-- PHOTOS -->
+    <section class="photos">
+      <h2 class="reveal">Our little fairy</h2>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- DETAILS -->
+    <section class="card details reveal">
+      <h2>When &amp; Where</h2>
+      <ul class="facts">
+        <li><span class="ic">📅</span><div><b id="dateText">Date</b></div></li>
+        <li><span class="ic">🕒</span><div><b id="timeText">Time</b></div></li>
+        <li><span class="ic">🍄</span><div><b data-cfg="venueName">Venue</b><br /><span data-cfg="venueAddress">Address</span></div></li>
+      </ul>
+      <button class="btn" id="calBtn">📌 Add to calendar</button>
+    </section>
+
+    <!-- MAP -->
+    <section class="card map reveal">
+      <h2>Follow the fairy trail</h2>
+      <div class="map-frame"><iframe id="mapFrame" title="Party location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <a class="btn" id="mapsBtn" target="_blank" rel="noopener">🗺️ Open in Google Maps</a>
+    </section>
+
+    <!-- GIFT NOTE -->
+    <section class="card note reveal">
+      <p class="script">A little fairy wish</p>
+      <p data-cfg="giftNote">Your presence is the only present we wish for.</p>
+    </section>
+
+    <footer class="reveal">
+      <p class="script">With love &amp; fairy dust</p>
+      <p class="tiny">✨ See you in the enchanted forest ✨</p>
+      <button class="btn ghost" id="replayBtn">↺ Watch again</button>
+    </footer>
+  </main>
+
+  <audio id="voice" preload="auto" playsinline></audio>
+  <audio id="music" preload="auto" loop playsinline></audio>
+  <script src="app.js"></script>
+</body>
+</html>
