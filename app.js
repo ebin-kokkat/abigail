@@ -110,7 +110,7 @@
 
   /* ---------- Audio ---------- */
   const voice = $("#voice"), music = $("#music");
-  let actx, master, muted = false;
+  let actx, master, muted = false, synthOn = false, musicOn = false, stopTimer, fadeTimer;
   const MUSIC_VOL = C.musicVolume ?? 0.35;
 
   // Built-in music box: "Happy Birthday" (public domain) + a twinkly interlude.
@@ -133,8 +133,13 @@
     const delay = actx.createDelay(), fb = actx.createGain(), wet = actx.createGain();
     delay.delayTime.value = .33; fb.gain.value = .3; wet.gain.value = .25;
     master.connect(actx.destination); master.connect(delay); delay.connect(fb).connect(delay); delay.connect(wet).connect(actx.destination);
+    startSynthLoop();
+  }
+  function startSynthLoop() {
     const beat = 60 / 92; let t = actx.currentTime + .2, i = 0;
+    synthOn = true;
     (function schedule() {
+      if (!synthOn) return;
       while (t < actx.currentTime + 1.5) {
         const [n, d] = SONG[i];
         if (n) { pluck(N(n + 12), t); if (d >= 2) pluck(N(n), t, .1); }
@@ -147,9 +152,28 @@
     if (C.music) music.volume = v;
     else if (master) master.gain.setTargetAtTime(v, actx.currentTime, .3);
   }
-  function startAudio() {
+  function stopMusic() { // fade out over 4 s, then stop
+    musicOn = false;
+    if (C.music) { const v0 = music.volume; let k = 0;
+      const f = setInterval(() => { music.volume = Math.max(0, v0 * (1 - ++k / 20)); if (k >= 20) clearInterval(f); }, 200); }
+    else setMusicLevel(0);
+    fadeTimer = setTimeout(() => {
+      if (C.music) music.pause();
+      else { synthOn = false; if (actx) actx.suspend(); }
+      $("#soundBtn").textContent = "🔇";
+    }, 4000);
+  }
+  function startMusic() {
+    clearTimeout(stopTimer); clearTimeout(fadeTimer); musicOn = true; muted = false;
+    voice.muted = music.muted = false;
     if (C.music) { music.src = C.music; music.volume = MUSIC_VOL; music.play().catch(() => {}); }
-    else startSynth();
+    else if (!actx) startSynth();
+    else if (!synthOn) { actx.resume(); master.gain.value = MUSIC_VOL; startSynthLoop(); }
+    if (!muted) $("#soundBtn").textContent = "🔊";
+    stopTimer = setTimeout(stopMusic, (C.musicMaxSeconds || 300) * 1000);
+  }
+  function startAudio() {
+    startMusic();
     if (C.voiceOver) {
       voice.src = C.voiceOver;
       setTimeout(() => { setMusicLevel(MUSIC_VOL * .3); voice.play().catch(() => setMusicLevel(MUSIC_VOL)); }, 1200);
@@ -157,6 +181,7 @@
     }
   }
   $("#soundBtn").addEventListener("click", () => {
+    if (!musicOn) { startMusic(); return; } // music had timed out: tap to play again
     muted = !muted;
     voice.muted = music.muted = muted;
     if (actx) muted ? actx.suspend() : actx.resume();
@@ -191,6 +216,7 @@
   $("#replayBtn").addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" }); userPaused = false; stopAuto();
     clearTimeout(idleTimer); idleTimer = setTimeout(startAuto, 3000);
+    startMusic();
     if (C.voiceOver) { voice.currentTime = 0; setMusicLevel(MUSIC_VOL * .3); voice.play().catch(() => {}); }
   });
 

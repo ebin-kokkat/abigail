@@ -25,10 +25,10 @@ window.INVITE = {
   // Photos: put files in assets/photos/ and list them here (3–4 is perfect).
   // Leave the list empty to show illustrated placeholders.
   photos: [
-    // { src: "assets/photos/photo1.jpg", caption: "Our little fairy" },
-    // { src: "assets/photos/photo2.jpg", caption: "Always smiling" },
-    // { src: "assets/photos/photo3.jpg", caption: "Exploring the woods" },
-    // { src: "assets/photos/photo4.jpg", caption: "Turning 7!" },
+    { src: "assets/photos/photo1.jpg", caption: "Our little fairy" },
+    { src: "assets/photos/photo2.jpg", caption: "Always smiling" },
+    { src: "assets/photos/photo3.jpg", caption: "Forest explorer" },
+    { src: "assets/photos/photo4.jpg", caption: "Turning 7!" },
   ],
   photoPlaceholderCaptions: ["Our little fairy", "Always smiling", "Forest explorer", "Turning 7!"],
 
@@ -37,7 +37,8 @@ window.INVITE = {
   voiceOver: "",                     // TODO e.g. "assets/audio/abigail-voice.mp3"
   // music: background music file. "" = built-in music-box tune (no file needed).
   music: "",
-  musicVolume: 0.35,                 // background volume while voice plays is lowered automatically
+  musicVolume: 0.35,
+  musicMaxSeconds: 300,              // music fades out and stops after this long (5 min)
 
   // Auto-scroll speed (pixels per second). Visitors can still scroll by hand.
   autoScrollSpeed: 38,

@@ -120,3 +120,5 @@ footer .btn{max-width:220px;margin:0 auto}
 @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+img.ph{aspect-ratio:3/4!important}
+.polaroid.reveal.in{transform:rotate(var(--r,0deg))}
