@@ -8,7 +8,7 @@
     const v = C[el.dataset.cfg];
     if (v !== undefined && v !== "") el.textContent = v;
   });
-  document.title = `${C.childName}'s Enchanted ${C.age}th Birthday ✨`;
+  document.title = `${C.childName}'s Fairyland Birthday ✨`;
 
   const start = new Date(C.partyDateTime);
   const tz = C.timeZone ? { timeZone: C.timeZone } : {};
@@ -170,7 +170,7 @@
     else if (!actx) startSynth();
     else if (!synthOn) { actx.resume(); master.gain.value = MUSIC_VOL; startSynthLoop(); }
     if (!muted) $("#soundBtn").textContent = "🔊";
-    stopTimer = setTimeout(stopMusic, (C.musicMaxSeconds || 300) * 1000);
+    stopTimer = setTimeout(stopMusic, (C.musicMaxSeconds || 180) * 1000);
   }
   function startAudio() {
     startMusic();

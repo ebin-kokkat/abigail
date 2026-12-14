@@ -38,7 +38,7 @@ window.INVITE = {
   // music: background music file. "" = built-in music-box tune (no file needed).
   music: "",
   musicVolume: 0.35,
-  musicMaxSeconds: 300,              // music fades out and stops after this long (5 min)
+  musicMaxSeconds: 180,              // music fades out and stops after this long (3 min)
 
   // Auto-scroll speed (pixels per second). Visitors can still scroll by hand.
   autoScrollSpeed: 38,
